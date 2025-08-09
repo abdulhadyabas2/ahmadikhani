@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كۆمەڵگای ئەحمەدی خانێ - فرۆشگای ئەلیکترۆنی کتێبی کوردی سۆرانی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #1a5276;
+            --accent: #e67e22;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            direction: rtl;
+        }
+        
+        /* Header Styles */
+        .top-bar {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .header-main {
+            background-color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .search-bar input:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-actions a {
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .cart {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: var(--accent);
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--secondary);
+            padding: 0 5%;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            position: relative;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: background-color 0.3s;
+            font-size: 16px;
+        }
+        
+        .nav-menu a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .nav-menu .has-dropdown::after {
+            content: "▼";
+            font-size: 10px;
+            margin-right: 5px;
+        }
+        
+        .dropdown {
+            position: absolute;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-width: 200px;
+            display: none;
+            z-index: 100;
+        }
+        
+        .nav-menu li:hover .dropdown {
+            display: block;
+        }
+        
+        .dropdown a {
+            color: var(--dark);
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dropdown a:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Main Content */
+        .container {
+            display: flex;
+            padding: 20px 5%;
+            gap: 20px;
+        }
+        
+        /* Sidebar Filters */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .filter-section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-option input {
+            accent-color: var(--accent);
+        }
+        
+        /* Products Grid */
+        .products-section {
+            flex: 1;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: var(--primary);
+        }
+        
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+            color: var(--dark);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            height: 50px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .add-to-cart {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--primary);
+        }
+        
+        .rating {
+            color: #f1c40f;
+            display: flex;
+            gap: 2px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0 20px;
+        }
+        
+        .pagination ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        .pagination li a {
+            display: block;
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--dark);
+        }
+        
+        .pagination li.active a {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 5% 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .about-text {
+            line-height: 1.8;
+            color: #ddd;
+        }
+        
+        .contact-info-footer {
+            margin-top: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Shopping Cart */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: left 0.4s;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .cart-sidebar.active {
+            left: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-title {
+            font-size: 22px;
+            color: var(--primary);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .cart-summary {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .total-row {
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #d35400;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                max-width: 100%;
+                margin: 10px 0;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            .cart-sidebar {
+                width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="welcome-text">
+            بەخێربێی بۆ كۆمەڵگای ئەحمەدی خانێ! هەموو داواکارییەکان بەخێرایی جێبەجێ دەکرێن.
+        </div>
+        <div class="contact-info">
+            <span><i class="fas fa-phone"></i> +989123456789</span>
+            <span><i class="fas fa-envelope"></i> info@ahmadikhani.com</span>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header-main">
+        <div class="logo">
+            <span>كۆمەڵگای</span> ئەحمەدی خانێ
+        </div>
+        
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="گەڕان بە ناونیشان، نوسەر، وەرگێڕ...">
+        </div>
+        
+        <div class="user-actions">
+            <a href="#"><i class="fas fa-user"></i> چوونەژوورەوە / خۆتۆمارکردن</a>
+            <a href="#" class="cart" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">1</span>
+                سەبەتەی کڕین
+            </a>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#">ماڵەوە</a></li>
+            <li><a href="#">ئەپلیکەیشنی كۆمەڵگای ئەحمەدی خانێ</a></li>
+            <li class="has-dropdown">
+                <a href="#">پۆلی بابەت</a>
+                <div class="dropdown">
+                    <a href="#">ئەدەبی کوردی</a>
+                    <a href="#">مێژوو و کۆمەڵناسی</a>
+                    <a href="#">زانست و تەکنەلۆژیا</a>
+                    <a href="#">کتێبە منداڵان</a>
+                    <a href="#">ئایین و فەلسەفە</a>
+                    <a href="#">ته‌ندروستی و ڕاهێنان</a>
+                </div>
+            </li>
+            <li><a href="#">هەموو کتێبەکان</a></li>
+            <li><a href="#">فرۆشی تایبەت (مەزاد)</a></li>
+            <li><a href="#">بڵاوکەرەوەکان</a></li>
+            <li><a href="#">زمانی کتێب</a></li>
+            <li><a href="#">هەژماری من</a></li>
+            <li><a href="#">پرسیارە باوەکان</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3 class="filter-title">نوسەر</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="author1">
+                        <label for="author1">شێرکۆ بێکەس</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="author2">
+                        <label for="author2">عەبدوڵا پەشێو</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="author3">
+                        <label for="author3">لەتیف هەڵمەت</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="author4">
+                        <label for="author4">سوورەیا حوسێن</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">وەرگێڕ</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="translator1">
+                        <label for="translator1">محەممەد مەلا کەریم</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="translator2">
+                        <label for="translator2">سەلام ناوخۆش</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="translator3">
+                        <label for="translator3">فەرهاد پیربەل</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">بڵاوکەرەوە</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="publisher1">
+                        <label for="publisher1">دەزگای چاپ و بڵاوکردنەوەی ئاراس</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="publisher2">
+                        <label for="publisher2">بڵاوکراوەکانی خانی</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="publisher3">
+                        <label for="publisher3">نەشراتی سوورەیا</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">ساڵی چاپ</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="year1">
+                        <label for="year1">2020-2023</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="year2">
+                        <label for="year2">2015-2019</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="year3">
+                        <label for="year3">2010-2014</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="year4">
+                        <label for="year4">پێش 2010</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">زمانی کتێب</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="lang1" checked>
+                        <label for="lang1">کوردی سۆرانی</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="lang2">
+                        <label for="lang2">کوردی کورمانجی</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="lang3">
+                        <label for="lang3">عەرەبی</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="lang4">
+                        <label for="lang4">ئینگلیزی</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">قەبارە (بڕ)</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="size1">
+                        <label for="size1">بچووک</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="size2">
+                        <label for="size2">مامناوەند</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="size3">
+                        <label for="size3">گەورە</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Products Section -->
+        <main class="products-section">
+            <div class="section-header">
+                <h2 class="section-title">فرۆشگای کتێب</h2>
+                <div class="sort-options">
+                    <span>ڕیزکردن بەپێی:</span>
+                    <select>
+                        <option>فرۆشترین</option>
+                        <option>خوازراوترین</option>
+                        <option>نوێترین</option>
+                        <option>هەرزانترین</option>
+                        <option>گرانترین</option>
+                        <option selected>بەردەست</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی 50 یاسای خۆشەویستی">
+                        <div class="product-tag">فرۆشی تایبەت</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">50 یاسای خۆشەویستی (کوردی)</h3>
+                        <div class="product-price">300,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی چیرۆکە کورت و پەندەرەکان">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">چیرۆکە کورت و پەندەرەکان</h3>
+                        <div class="product-price">100,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1495640388908-05fa85288e61?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی ئەو ڕۆژانە">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">ئەو ڕۆژانە (ڕۆمانی کوردی)</h3>
+                        <div class="product-price">350,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی گومانەکان دەربارەی ئیسلام">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">گومانەکان دەربارەی ئیسلام</h3>
+                        <div class="product-price">140,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1629992101753-56d196c8aabb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی خانمانی باوەڕ">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">خانمانی باوەڕ (پەروەردەیی)</h3>
+                        <div class="product-price">150,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1515098506762-79e1384e9d8e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی وەرگێڕانی فارسیی کۆکردنەوەی زانست">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">وەرگێڕانی فارسیی کۆکردنەوەی زانست</h3>
+                        <div class="product-price">140,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی پیاوانی قیام و چاکسازی">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">پیاوانی قیام و چاکسازی</h3>
+                        <div class="product-price">140,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="کتێبی نهێنییەکانی ژیانی هاوسەرگیری">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">نهێنییەکانی ژیانی هاوسەرگیری</h3>
+                        <div class="product-price">125,000 تۆمان</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i> زیادکردن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <ul>
+                    <li class="active"><a href="#">1</a></li>
+                    <li><a href="#">2</a></li>
+                    <li><a href="#">3</a></li>
+                    <li><a href="#">...</a></li>
+                    <li><a href="#">86</a></li>
+                    <li><a href="#">›</a></li>
+                </ul>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>كۆمەڵگای ئەحمەدی خانێ</h3>
+                <p class="about-text">
+                    ئێمە لێرە هەوڵماندا کتێبە هەمەجۆرەکان بە بابەتی جیاواز لە بڵاوکەرەوە جیاوازەکان کۆبکەینەوە. ئەم شوێنە لە فرۆشگایەکی ئەلیکترۆنی زیاترە؛ پاتۆقێکە بۆ بڵاوکەرەوەکان؛ کتێبفرۆشەکان و خوازەرانی کتێب. ئێمە بەتەنها کتێب ناگەیەنین؛ بەڵکو هەستێکی خۆشیش بە دیاری دەدەین. کتێب خواردنی ڕۆحی تۆیە.
+                </p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>ڕێنمایی کڕیاران</h3>
+                <ul class="footer-links">
+                    <li><a href="#">پرسیارە باوەکان</a></li>
+                    <li><a href="#">ڕێنمایی تۆمارکردنی ناو بۆ هاوڕێکان</a></li>
+                    <li><a href="#">کتێبە عەرەبییەکان</a></li>
+                    <li><a href="#">کتێبە زمانی کوردییەکان</a></li>
+                    <li><a href="#">کتێبە کەمبەهای کراوەکان</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خزمەتگوزارییەکانی کڕیاران</h3>
+                <ul class="footer-links">
+                    <li><a href="#">هەژماری کڕیار</a></li>
+                    <li><a href="#">پارەدان و وەرگرتنی کتێب</a></li>
+                    <li><a href="#">داواکاری لە واتس ئەپ</a></li>
+                    <li><a href="#">داگرتنی ئەپ (ئەندرۆید)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>پەیوەندی</h3>
+                <div class="contact-info-footer">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+989123456789</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ahmadikhani.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>سلێمانی، کوردستان</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">بەدوایمان بکە لە تۆڕە کۆمەڵایەتییەکان</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2023 كۆمەڵگای ئەحمەدی خانێ. هەموو مافەکان پارێزراون. بەکارهێنانی بابەتەکان تەنها بۆ مەبەستی نا بازرگانی و بە باسکردنی سەرچاوە ڕێگەپێدراوە.
+        </div>
+    </footer>
+    
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">سەبەتەی کڕین</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        
+        <div class="cart-items">
+            <div class="cart-item">
+                <div class="cart-item-image">
+                    <img src="https://images.unsplash.com/photo-1629992101753-56d196c8aabb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="ژیانی پێغەمبەران">
+                </div>
+                <div class="cart-item-details">
+                    <div class="cart-item-title">ژیانی پێغەمبەران</div>
+                    <div class="cart-item-price">250,000 تۆمان</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn">-</button>
+                        <span>1</span>
+                        <button class="quantity-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>کۆی کەرەستەکان:</span>
+                <span>250,000 تۆمان</span>
+            </div>
+            <div class="summary-row">
+                <span>تێچووی گەیاندن:</span>
+                <span>30,000 تۆمان</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>کۆی گشتی:</span>
+                <span>280,000 تۆمان</span>
+            </div>
+            
+            <button class="checkout-btn">تەواوکردنی داواکاری</button>
+        </div>
+    </div>
+    
+    <!-- Overlay for Cart -->
+    <div class="overlay" id="overlay"></div>
+    
+    <script>
+        // Cart toggle functionality
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const overlay = document.getElementById('overlay');
+        
+        cartIcon.addEventListener('click', (e) => {
+            e.preventDefault();
+            cartSidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const cartCount = document.querySelector('.cart-count');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Animation effect
+                button.innerHTML = '<i class="fas fa-check"></i> زیادکرا';
+                button.style.backgroundColor = '#27ae60';
+                
+                // Update cart count
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-cart-plus"></i> زیادکردن';
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
